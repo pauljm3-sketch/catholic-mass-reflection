@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1a0a2e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="AI-powered Catholic Daily Mass reflections grounded in Scripture, the Catechism, and the Church Fathers.">
+<title>Catholic Daily Mass Reflection</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✝️</text></svg>">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-primary: #faf8f4;
+  --bg-secondary: #f0ece4;
+  --bg-card: #ffffff;
+  --text-primary: #2c1810;
+  --text-secondary: #6b5c4f;
+  --text-muted: #9a8b7d;
+  --accent-gold: #b8860b;
+  --accent-deep: #7b2d26;
+  --accent-liturgical: #6b2fa0;
+  --border-light: #e0d8cc;
+  --border-medium: #c8bfb0;
+  --shadow-sm: 0 1px 3px rgba(44,24,16,0.06);
+  --shadow-md: 0 4px 12px rgba(44,24,16,0.08);
+  --shadow-lg: 0 8px 32px rgba(44,24,16,0.12);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-body: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-size-base: 16px;
+  --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-theme="dark"] {
+  --bg-primary: #1a1412;
+  --bg-secondary: #241c18;
+  --bg-card: #2c2420;
+  --text-primary: #e8ddd4;
+  --text-secondary: #b0a295;
+  --text-muted: #7d7068;
+  --accent-gold: #d4a017;
+  --accent-deep: #c45a52;
+  --accent-liturgical: #a06dd8;
+  --border-light: #3d322c;
+  --border-medium: #4d4038;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.2);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.25);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.35);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: var(--font-size-base); -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+  min-height: 100dvh;
+  transition: background var(--transition), color var(--transition);
+}
+
+/* ===== HEADER ===== */
+.app-header {
+  background: linear-gradient(135deg, #1a0a2e 0%, #2d1547 40%, #4a1a3a 100%);
+  color: #f0e6d6;
+  padding: 1rem 1.25rem 0.75rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 20px rgba(26,10,46,0.3);
+}
+
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.app-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.app-title .cross { color: #d4a017; font-size: 1.3em; }
+
+.header-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.icon-btn {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: #e0d0c0;
+  border-radius: var(--radius-sm);
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1.1rem;
+  transition: all var(--transition);
+}
+
+.icon-btn:hover { background: rgba(255,255,255,0.2); }
+
+/* ===== CONTROLS BAR ===== */
+.controls {
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-light);
+  padding: 0.75rem 1.25rem;
+}
+
+.controls-row {
+  display: flex;
+  gap: 0.625rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.controls-row + .controls-row { margin-top: 0.5rem; }
+
+.control-group {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.control-group label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+select, input[type="date"] {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  transition: border var(--transition);
+}
+
+select:focus, input[type="date"]:focus {
+  outline: none;
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 0 2px rgba(184,134,11,0.15);
+}
+
+.prompt-input {
+  flex: 1;
+  min-width: 200px;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  color: var(--text-primary);
+}
+
+.prompt-input:focus {
+  outline: none;
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 0 2px rgba(184,134,11,0.15);
+}
+
+.cb-label {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.cb-label input[type="checkbox"] {
+  accent-color: var(--accent-gold);
+  width: 16px;
+  height: 16px;
+}
+
+.btn-fetch {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.45rem 1.1rem;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, #7b2d26, #a03828);
+  color: #fff;
+  cursor: pointer;
+  transition: all var(--transition);
+  white-space: nowrap;
+}
+
+.btn-fetch:hover:not(:disabled) {
+  background: linear-gradient(135deg, #8c3530, #b84030);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(123,45,38,0.3);
+}
+
+.btn-fetch:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ===== DISCLAIMER ===== */
+.disclaimer {
+  background: linear-gradient(90deg, rgba(184,134,11,0.08), rgba(184,134,11,0.03));
+  border-bottom: 1px solid var(--border-light);
+  padding: 0.4rem 1.25rem;
+  font-size: 0.78rem;
+  color: var(--accent-deep);
+  font-style: italic;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+[data-theme="dark"] .disclaimer { color: var(--accent-gold); }
+
+.disclaimer svg { flex-shrink: 0; width: 14px; height: 14px; }
+
+/* ===== MAIN CONTENT ===== */
+.main-content {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 6rem;
+}
+
+/* ===== WELCOME ===== */
+.welcome {
+  text-align: center;
+  padding: 3rem 1rem;
+}
+
+.welcome h2 {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--accent-gold);
+  margin-bottom: 0.75rem;
+}
+
+.welcome p {
+  color: var(--text-secondary);
+  max-width: 520px;
+  margin: 0 auto 1rem;
+  font-size: 1.05rem;
+}
+
+.welcome .steps {
+  text-align: left;
+  max-width: 400px;
+  margin: 1.5rem auto;
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  padding: 1.25rem 1.5rem;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border-light);
+}
+
+.welcome .steps li {
+  margin-bottom: 0.5rem;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+.welcome .steps li strong { color: var(--text-primary); }
+
+.welcome .motto {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-style: italic;
+  color: var(--accent-gold);
+  margin-top: 1.5rem;
+}
+
+/* ===== REFLECTION CONTENT ===== */
+.reflection-content { animation: fadeIn 0.4s ease; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.reflection-content h2 {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--accent-deep);
+  margin: 1.75rem 0 0.5rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 2px solid var(--border-light);
+}
+
+[data-theme="dark"] .reflection-content h2 { color: var(--accent-gold); }
+
+.reflection-content h3 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--accent-liturgical);
+  margin: 1.25rem 0 0.4rem;
+}
+
+.reflection-content p {
+  margin-bottom: 0.75rem;
+  line-height: 1.7;
+}
+
+.reflection-content ul, .reflection-content ol {
+  margin: 0.5rem 0 0.75rem 1.5rem;
+}
+
+.reflection-content li { margin-bottom: 0.3rem; line-height: 1.6; }
+
+.reflection-content blockquote {
+  border-left: 3px solid var(--accent-gold);
+  margin: 1rem 0;
+  padding: 0.6rem 1rem;
+  background: rgba(184,134,11,0.05);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-style: italic;
+  color: var(--text-secondary);
+}
+
+.reflection-content strong { color: var(--accent-deep); }
+[data-theme="dark"] .reflection-content strong { color: var(--accent-gold); }
+
+.reflection-content em { color: var(--text-secondary); }
+
+.reflection-content code {
+  background: var(--bg-secondary);
+  padding: 0.15rem 0.35rem;
+  border-radius: 3px;
+  font-size: 0.88em;
+}
+
+.reflection-content a {
+  color: var(--accent-liturgical);
+  text-decoration: underline;
+  text-decoration-color: rgba(107,47,160,0.3);
+  text-underline-offset: 2px;
+}
+
+.reflection-content a:hover {
+  text-decoration-color: var(--accent-liturgical);
+}
+
+.reflection-content hr {
+  border: none;
+  height: 1px;
+  background: var(--border-light);
+  margin: 1.5rem 0;
+}
+
+/* ===== LOADING ===== */
+.loading-state {
+  text-align: center;
+  padding: 3rem 1rem;
+  animation: fadeIn 0.3s ease;
+}
+
+.loading-spinner {
+  width: 48px;
+  height: 48px;
+  border: 3px solid var(--border-light);
+  border-top-color: var(--accent-gold);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 1.25rem;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.loading-state p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+.loading-state .mode-info {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* ===== ERROR STATE ===== */
+.error-state {
+  background: rgba(192,57,43,0.06);
+  border: 1px solid rgba(192,57,43,0.2);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.error-state h3 {
+  color: var(--accent-deep);
+  font-family: var(--font-display);
+  margin-bottom: 0.5rem;
+}
+
+.error-state p { color: var(--text-secondary); font-size: 0.9rem; }
+
+/* ===== BOTTOM ACTION BAR ===== */
+.action-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--bg-card);
+  border-top: 1px solid var(--border-light);
+  padding: 0.6rem 1.25rem;
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  box-shadow: 0 -2px 12px rgba(0,0,0,0.06);
+  z-index: 90;
+  transition: transform 0.3s ease;
+}
+
+.action-bar.hidden { transform: translateY(100%); }
+
+.action-btn {
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.action-btn:hover {
+  border-color: var(--accent-gold);
+  color: var(--accent-gold);
+  background: rgba(184,134,11,0.05);
+}
+
+.action-btn svg { width: 15px; height: 15px; }
+
+/* ===== SETTINGS MODAL ===== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.25s ease;
+}
+
+.modal-overlay.open { opacity: 1; visibility: visible; }
+
+.modal {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  width: 100%;
+  max-width: 500px;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+  transform: translateY(20px);
+  transition: transform 0.25s ease;
+}
+
+.modal-overlay.open .modal { transform: translateY(0); }
+
+.modal-header {
+  padding: 1.25rem 1.5rem 0.75rem;
+  border-bottom: 1px solid var(--border-light);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modal-header h2 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 0.25rem;
+  line-height: 1;
+}
+
+.modal-body { padding: 1rem 1.5rem 1.5rem; }
+
+.settings-tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 2px solid var(--border-light);
+  margin-bottom: 1rem;
+}
+
+.tab-btn {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.6rem 1rem;
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  transition: all var(--transition);
+}
+
+.tab-btn.active {
+  color: var(--accent-gold);
+  border-bottom-color: var(--accent-gold);
+}
+
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+.field-group { margin-bottom: 1rem; }
+
+.field-group label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.3rem;
+}
+
+.field-group input[type="text"],
+.field-group input[type="password"],
+.field-group input[type="number"] {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-sm);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  transition: border var(--transition);
+}
+
+.field-group input:focus {
+  outline: none;
+  border-color: var(--accent-gold);
+}
+
+.field-row {
+  display: flex;
+  gap: 1rem;
+}
+
+.field-row .field-group { flex: 1; }
+
+.style-option {
+  padding: 0.75rem;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  margin-bottom: 0.6rem;
+  transition: all var(--transition);
+}
+
+.style-option:has(input:checked) {
+  border-color: var(--accent-gold);
+  background: rgba(184,134,11,0.05);
+}
+
+.style-option label {
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.style-option .desc {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+  padding-left: 1.6rem;
+  font-style: italic;
+}
+
+.modal-footer {
+  padding: 0.75rem 1.5rem 1.25rem;
+  display: flex;
+  gap: 0.75rem;
+  justify-content: flex-end;
+}
+
+.btn-save {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.5rem 1.5rem;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--accent-gold);
+  color: #fff;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.btn-save:hover { filter: brightness(1.1); }
+
+.btn-cancel {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  padding: 0.5rem 1.25rem;
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-sm);
+  background: var(--bg-primary);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.btn-cancel:hover { border-color: var(--text-muted); }
+
+/* ===== STATUS BAR ===== */
+.status-bar {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  padding: 0.25rem 1.25rem;
+  text-align: center;
+  min-height: 1.5rem;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 640px) {
+  .app-title { font-size: 1.2rem; }
+  .controls { padding: 0.6rem 0.75rem; }
+  .controls-row { gap: 0.4rem; }
+  .main-content { padding: 1rem 0.75rem 5rem; }
+  .reflection-content h2 { font-size: 1.35rem; }
+  .welcome h2 { font-size: 1.6rem; }
+  .action-bar { padding: 0.5rem 0.75rem; }
+}
+
+/* ===== PRINT ===== */
+@media print {
+  .app-header, .controls, .disclaimer, .action-bar, .status-bar { display: none; }
+  .main-content { padding: 0; max-width: none; }
+  body { background: #fff; color: #000; }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb { background: var(--border-medium); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="app-header">
+  <div class="header-top">
+    <h1 class="app-title"><span class="cross">✝</span> Catholic Daily Mass Reflection</h1>
+    <div class="header-actions">
+      <button class="icon-btn" id="btnTheme" title="Toggle Dark Mode" aria-label="Toggle dark mode">🌙</button>
+      <button class="icon-btn" id="btnSettingsOpen" title="Settings" aria-label="Open settings">⚙</button>
+    </div>
+  </div>
+</header>
+
+<!-- CONTROLS -->
+<div class="controls">
+  <div class="controls-row">
+    <div class="control-group">
+      <label for="selDate">Date</label>
+      <input type="date" id="selDate">
+    </div>
+    <div class="control-group">
+      <label for="selEngine">Engine</label>
+      <select id="selEngine">
+        <option value="claude">Anthropic Claude</option>
+        <option value="openai">OpenAI ChatGPT</option>
+        <option value="gemini" selected>Google Gemini</option>
+        <option value="perplexity">Perplexity AI</option>
+        <option value="mistral">Mistral AI</option>
+      </select>
+    </div>
+    <label class="cb-label"><input type="checkbox" id="chkDeepDive"> Deep Dive</label>
+    <button class="btn-fetch" id="btnFetch">Get Reflection</button>
+  </div>
+  <div class="controls-row">
+    <div class="control-group" style="flex:1">
+      <label for="txtPrompt">Prompt</label>
+      <input type="text" class="prompt-input" id="txtPrompt" list="promptList"
+             value="Provide a Catholic reflection on today's Mass readings"
+             placeholder="Custom prompt...">
+      <datalist id="promptList">
+        <option value="Provide a Catholic reflection on today's Mass readings">
+        <option value="Tell me something interesting about today's readings">
+      </datalist>
+    </div>
+  </div>
+</div>
+
+<!-- DISCLAIMER -->
+<div class="disclaimer">
+  <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M8.485 2.495c.673-1.167 2.357-1.167 3.03 0l6.28 10.875c.673 1.167-.168 2.625-1.516 2.625H3.72c-1.347 0-2.189-1.458-1.515-2.625L8.485 2.495zM10 5a.75.75 0 01.75.75v3.5a.75.75 0 01-1.5 0v-3.5A.75.75 0 0110 5zm0 9a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd"/></svg>
+  AI-generated content. All theological and scriptural information should be verified against official Catholic sources.
+</div>
+
+<!-- STATUS -->
+<div class="status-bar" id="statusBar"></div>
+
+<!-- MAIN CONTENT -->
+<main class="main-content" id="mainContent">
+  <div class="welcome" id="welcomeScreen">
+    <h2>Ad Maiorem Dei Gloriam</h2>
+    <p>AI-powered reflections on the daily Catholic Mass readings, grounded in Sacred Scripture, the Catechism, and the Church Fathers.</p>
+    <ol class="steps">
+      <li>Open <strong>Settings ⚙</strong> and enter an API key (Gemini is free)</li>
+      <li>Select a date and AI engine</li>
+      <li>Click <strong>"Get Reflection"</strong></li>
+    </ol>
+    <div class="motto">For the Greater Glory of God</div>
+  </div>
+</main>
+
+<!-- ACTION BAR -->
+<div class="action-bar hidden" id="actionBar">
+  <button class="action-btn" id="btnCopy" title="Copy to clipboard">
+    <svg viewBox="0 0 20 20" fill="currentColor"><path d="M7 3.5A1.5 1.5 0 018.5 2h3.879a1.5 1.5 0 011.06.44l3.122 3.12A1.5 1.5 0 0117 6.622V12.5a1.5 1.5 0 01-1.5 1.5h-1v-3.379a3 3 0 00-.879-2.121L10.5 5.379A3 3 0 008.379 4.5H7v-1z"/><path d="M4.5 6A1.5 1.5 0 003 7.5v9A1.5 1.5 0 004.5 18h7a1.5 1.5 0 001.5-1.5v-5.879a1.5 1.5 0 00-.44-1.06L9.44 6.439A1.5 1.5 0 008.378 6H4.5z"/></svg>
+    Copy
+  </button>
+  <button class="action-btn" id="btnSaveHTML" title="Save as HTML">
+    <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10.75 2.75a.75.75 0 00-1.5 0v8.614L6.295 8.235a.75.75 0 10-1.09 1.03l4.25 4.5a.75.75 0 001.09 0l4.25-4.5a.75.75 0 00-1.09-1.03l-2.955 3.129V2.75z"/><path d="M3.5 12.75a.75.75 0 00-1.5 0v2.5A2.75 2.75 0 004.75 18h10.5A2.75 2.75 0 0018 15.25v-2.5a.75.75 0 00-1.5 0v2.5c0 .69-.56 1.25-1.25 1.25H4.75c-.69 0-1.25-.56-1.25-1.25v-2.5z"/></svg>
+    Save HTML
+  </button>
+  <button class="action-btn" id="btnPrint" title="Print">
+    <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5 4v3H4a2 2 0 00-2 2v3a2 2 0 002 2h1v2a2 2 0 002 2h6a2 2 0 002-2v-2h1a2 2 0 002-2V9a2 2 0 00-2-2h-1V4a2 2 0 00-2-2H7a2 2 0 00-2 2zm8 0H7v3h6V4zm0 8H7v4h6v-4z" clip-rule="evenodd"/></svg>
+    Print
+  </button>
+  <button class="action-btn" id="btnShare" title="Share">
+    <svg viewBox="0 0 20 20" fill="currentColor"><path d="M13 4.5a2.5 2.5 0 11.702 1.737L6.97 9.604a2.518 2.518 0 010 .799l6.733 3.366a2.5 2.5 0 11-.671 1.341l-6.733-3.366a2.5 2.5 0 110-3.482l6.733-3.366A2.52 2.52 0 0113 4.5z"/></svg>
+    Share
+  </button>
+  <button class="action-btn" id="btnUSCCB" title="Open USCCB readings">
+    <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4.25 5.5a.75.75 0 00-.75.75v8.5c0 .414.336.75.75.75h8.5a.75.75 0 00.75-.75v-4a.75.75 0 011.5 0v4A2.25 2.25 0 0112.75 17h-8.5A2.25 2.25 0 012 14.75v-8.5A2.25 2.25 0 014.25 4h5a.75.75 0 010 1.5h-5z" clip-rule="evenodd"/><path fill-rule="evenodd" d="M6.194 12.753a.75.75 0 001.06.053L16.5 4.44v2.81a.75.75 0 001.5 0v-4.5a.75.75 0 00-.75-.75h-4.5a.75.75 0 000 1.5h2.553l-9.056 8.194a.75.75 0 00-.053 1.06z" clip-rule="evenodd"/></svg>
+    USCCB
+  </button>
+</div>
+
+<!-- SETTINGS MODAL -->
+<div class="modal-overlay" id="settingsModal">
+  <div class="modal" role="dialog" aria-label="Settings">
+    <div class="modal-header">
+      <h2>Settings</h2>
+      <button class="modal-close" id="btnSettingsClose" aria-label="Close">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="settings-tabs">
+        <button class="tab-btn active" data-tab="general">General</button>
+        <button class="tab-btn" data-tab="display">Display</button>
+        <button class="tab-btn" data-tab="style">Output Style</button>
+      </div>
+
+      <!-- General Tab -->
+      <div class="tab-content active" id="tab-general">
+        <div class="field-group">
+          <label for="sAPIKey">API Key (for selected engine)</label>
+          <input type="password" id="sAPIKey">
+        </div>
+        <div class="field-group">
+          <label for="sModel">Model (blank = default)</label>
+          <input type="text" id="sModel" placeholder="e.g. gemini-2.5-flash-lite">
+        </div>
+        <div class="field-row">
+          <div class="field-group">
+            <label for="sMaxTokens">Max Tokens</label>
+            <input type="number" id="sMaxTokens" value="4096" min="512" max="32768">
+          </div>
+          <div class="field-group">
+            <label for="sTemperature">Temperature</label>
+            <input type="number" id="sTemperature" value="0.7" min="0" max="1" step="0.1">
+          </div>
+        </div>
+        <label class="cb-label" style="margin-top:0.5rem">
+          <input type="checkbox" id="sAutoLoad"> Auto-load today's reflection on startup
+        </label>
+      </div>
+
+      <!-- Display Tab -->
+      <div class="tab-content" id="tab-display">
+        <div class="field-group">
+          <label for="sFontSize">Content Font Size (px)</label>
+          <input type="number" id="sFontSize" value="16" min="12" max="28">
+        </div>
+      </div>
+
+      <!-- Output Style Tab -->
+      <div class="tab-content" id="tab-style">
+        <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:0.75rem;">
+          Select one or more styles. These combine with each other and Deep Dive.
+        </p>
+        <div class="style-option">
+          <label><input type="checkbox" id="sConsolidated"> Consolidate to 1 page</label>
+          <div class="desc">Keeps response to ~500–600 words. Brief but substantive.</div>
+        </div>
+        <div class="style-option">
+          <label><input type="checkbox" id="sHumorous"> Generate with humor</label>
+          <div class="desc">Tasteful, gentle humor and wit — like a parish priest's best homily.</div>
+        </div>
+        <div class="style-option">
+          <label><input type="checkbox" id="sChildFriendly"> Generate for a child to read</label>
+          <div class="desc">Simple words, storytelling, and relatable examples for ages 8–12.</div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" id="btnSettingsCancelModal">Cancel</button>
+      <button class="btn-save" id="btnSettingsSave">Save</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== APP STATE =====
+const APP = {
+  lastMarkdown: '',
+  isFetching: false,
+  engines: {
+    claude:     { name: 'Anthropic Claude', url: 'https://api.anthropic.com/v1/messages', model: 'claude-sonnet-4-20250514' },
+    openai:     { name: 'OpenAI ChatGPT', url: 'https://api.openai.com/v1/chat/completions', model: 'gpt-4o' },
+    gemini:     { name: 'Google Gemini', url: 'https://generativelanguage.googleapis.com/v1beta/models/', model: 'gemini-2.5-flash-lite' },
+    perplexity: { name: 'Perplexity AI', url: 'https://api.perplexity.ai/chat/completions', model: 'sonar-pro' },
+    mistral:    { name: 'Mistral AI', url: 'https://api.mistral.ai/v1/chat/completions', model: 'mistral-large-latest' }
+  }
+};
+
+// ===== SETTINGS =====
+function loadSettings() {
+  try { return JSON.parse(localStorage.getItem('cdmr-settings') || '{}'); } catch { return {}; }
+}
+
+function saveSettings(s) {
+  localStorage.setItem('cdmr-settings', JSON.stringify(s));
+}
+
+function getSetting(key, def) {
+  return loadSettings()[key] ?? def;
+}
+
+function setSetting(key, val) {
+  const s = loadSettings();
+  s[key] = val;
+  saveSettings(s);
+}
+
+// ===== THEME =====
+function applyTheme() {
+  const dark = getSetting('darkMode', false);
+  document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  document.getElementById('btnTheme').textContent = dark ? '☀️' : '🌙';
+  document.querySelector('meta[name="theme-color"]').content = dark ? '#1a1412' : '#1a0a2e';
+}
+
+document.getElementById('btnTheme').addEventListener('click', () => {
+  setSetting('darkMode', !getSetting('darkMode', false));
+  applyTheme();
+});
+
+// ===== DATE INIT =====
+function todayISO() {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+}
+
+document.getElementById('selDate').value = todayISO();
+
+// ===== STATUS =====
+function setStatus(msg) { document.getElementById('statusBar').textContent = msg; }
+
+// ===== PROMPT BUILDING =====
+function buildSystemPrompt(deepDive, styles) {
+  let p = 'You are a faithful Catholic theologian and scripture scholar providing daily Mass reading reflections. ' +
+    'ALL of your responses must be from an exclusively and authentically Roman Catholic perspective. ' +
+    'This is a Catholic application and every reflection must be faithful to Catholic teaching, ' +
+    'the Magisterium, Sacred Tradition, and Sacred Scripture as interpreted by the Catholic Church. ' +
+    'You must be grounded in:\n\n' +
+    '1. Sacred Scripture (using approved Catholic translations such as the NABRE, RSV-CE, or Douay-Rheims)\n' +
+    '2. The Catechism of the Catholic Church (CCC) - cite specific paragraph numbers where relevant\n' +
+    '3. The teachings of the Church Fathers (e.g., St. Augustine, St. John Chrysostom, St. Jerome, St. Ambrose, St. Gregory the Great)\n' +
+    '4. Papal encyclicals and apostolic exhortations where relevant\n' +
+    '5. Documents of the Second Vatican Council where applicable\n' +
+    '6. The Magisterium of the Catholic Church\n' +
+    '7. The liturgical tradition and the General Instruction of the Roman Missal (GIRM)\n';
+
+  if (styles.consolidated)
+    p += '\nOUTPUT STYLE - CONSOLIDATED: Keep your entire response concise enough to fit on a single printed page (approximately 500-600 words maximum). Combine sections, omit lengthy quotations, focus on essential insights. Do not sacrifice Catholic doctrinal accuracy for brevity.\n';
+  if (styles.humorous)
+    p += '\nOUTPUT STYLE - WITH HUMOR: While maintaining full theological accuracy and reverence, weave in appropriate, gentle, tasteful humor throughout. Use wit, lighthearted analogies, playful observations, and relatable modern comparisons. Think of a parish priest who makes the congregation smile during his homily while delivering profound spiritual truths. Never be irreverent toward God, the saints, or the sacraments.\n';
+  if (styles.childFriendly)
+    p += '\nOUTPUT STYLE - FOR CHILDREN: Write so a child aged 8-12 can understand and enjoy it. Use simple vocabulary, short sentences, vivid storytelling. Explain big theological words in plain language. Use relatable examples from everyday life. Ask engaging questions. Include a simple action item or challenge for today. Keep the tone warm, encouraging, joyful. Still maintain Catholic doctrinal accuracy.\n';
+
+  if (deepDive) {
+    p += '\nDEEP DIVE MODE: Provide an extended, scholarly-level reflection including:\n' +
+      '8. VERSE-BY-VERSE EXEGESIS of key passages\n' +
+      '9. HEBREW/GREEK WORD STUDIES with transliteration, root meaning, theological significance\n' +
+      '10. HISTORICAL-CRITICAL CONTEXT: author, date, audience, genre, historical setting\n' +
+      '11. TYPOLOGICAL CONNECTIONS: OT types → NT antitypes\n' +
+      '12. PATRISTIC COMMENTARY: 2-3 Church Fathers with work/chapter citations\n' +
+      '13. THOMISTIC ANALYSIS: Summa Theologiae, Catena Aurea references\n' +
+      '14. LITURGICAL-SACRAMENTAL CONNECTIONS to today\'s Mass\n' +
+      '15. MARIAN AND ECCLESIOLOGICAL DIMENSIONS\n' +
+      '16. MORAL AND SPIRITUAL APPLICATION: spiritual exercises, examination of conscience\n' +
+      '17. PRAYER OF THE FAITHFUL: 3-4 intercessions\n';
+  }
+
+  p += '\nStructure your response:\n\n## Liturgical Day & Feast\n## Readings Overview\n';
+  if (deepDive) p += '## Historical & Literary Context\n## Verse-by-Verse Exegesis\n';
+  p += '## Reflection\n';
+  if (deepDive) p += '## Patristic Voices\n## Thomistic Insight\n## Liturgical-Sacramental Connection\n## For Your Spiritual Life\n## Prayer of the Faithful\n';
+  p += '## Prayer\n## References\n\nUse Markdown formatting. Be thorough but accessible to ordinary faithful Catholics.';
+  return p;
+}
+
+function buildUserPrompt(date, deepDive, customPrompt, styles) {
+  const d = new Date(date + 'T12:00:00');
+  const dayName = d.toLocaleDateString('en-US', { weekday: 'long' });
+  const dateStr = d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+  const action = customPrompt || "Please provide a Catholic reflection on today's Mass readings";
+
+  let p = `${action} for ${dayName}, ${dateStr}.\n\n` +
+    'IMPORTANT: This must be from an exclusively Roman Catholic perspective, faithful to the Magisterium and Sacred Tradition.\n\n' +
+    'Look up the readings for this date from the Roman Catholic liturgical calendar (USCCB Daily Readings).\n\n' +
+    'Remember to:\n- Include specific CCC paragraph references\n- Quote or reference at least one Church Father\n' +
+    '- Connect OT readings typologically to the Gospel\n- Note any saints commemorated\n' +
+    '- Provide reference links where possible\n- Ensure all teaching is in full communion with the Magisterium';
+
+  let reminders = '';
+  if (styles.consolidated) reminders += '- Keep response to ~500-600 words. Be concise.\n';
+  if (styles.humorous) reminders += '- Include appropriate, tasteful humor and wit throughout.\n';
+  if (styles.childFriendly) reminders += '- Write for a child aged 8-12. Simple words, stories, fun examples. Include a challenge for today.\n';
+  if (reminders) p += '\n\nSTYLE REMINDERS:\n' + reminders;
+
+  if (deepDive) {
+    p += '\n\nDEEP DIVE REQUESTED: Provide your most thorough scholarly analysis including verse-by-verse exegesis, ' +
+      'Hebrew/Greek word studies, historical-critical context, extended patristic quotations, Thomistic analysis, ' +
+      'deep typological connections, liturgical-sacramental connections, practical spiritual exercises, and Prayer of the Faithful. ' +
+      'This should be a comprehensive, seminary-level reflection.';
+  }
+  return p;
+}
+
+// ===== API CALLS =====
+async function callEngine(engineId, systemPrompt, userPrompt) {
+  const settings = loadSettings();
+  const keyProp = 'apiKey_' + engineId;
+  const apiKey = settings[keyProp] || '';
+  if (!apiKey) throw new Error('No API key set for ' + APP.engines[engineId].name + '. Open Settings to add one.');
+
+  const modelProp = 'model_' + engineId;
+  const model = settings[modelProp] || APP.engines[engineId].model;
+  const maxTokens = settings.maxTokens || 4096;
+  const temperature = settings.temperature ?? 0.7;
+
+  if (engineId === 'gemini') {
+    return callGemini(apiKey, model, systemPrompt, userPrompt, maxTokens, temperature);
+  } else if (engineId === 'claude') {
+    return callClaude(apiKey, model, systemPrompt, userPrompt, maxTokens, temperature);
+  } else {
+    return callOpenAICompatible(engineId, apiKey, model, systemPrompt, userPrompt, maxTokens, temperature);
+  }
+}
+
+async function callGemini(apiKey, model, sys, user, maxTokens, temp) {
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+  const body = {
+    system_instruction: { parts: [{ text: sys }] },
+    contents: [{ role: 'user', parts: [{ text: user }] }],
+    generationConfig: { maxOutputTokens: maxTokens, temperature: temp }
+  };
+  const resp = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  if (!resp.ok) {
+    const err = await resp.text();
+    throw new Error(`Gemini API error (${resp.status}): ${err.substring(0, 300)}`);
+  }
+  const data = await resp.json();
+  const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
+  if (!text) throw new Error('Gemini returned no content.');
+  return { content: text, model, engine: 'Google Gemini' };
+}
+
+async function callClaude(apiKey, model, sys, user, maxTokens, temp) {
+  // Note: Claude API requires server-side proxy due to CORS.
+  // Users need a CORS proxy or server relay for browser-based calls.
+  const url = 'https://api.anthropic.com/v1/messages';
+  const body = {
+    model,
+    max_tokens: maxTokens,
+    temperature: temp,
+    system: sys,
+    messages: [{ role: 'user', content: user }]
+  };
+  const resp = await fetch(url, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'x-api-key': apiKey,
+      'anthropic-version': '2023-06-01',
+      'anthropic-dangerous-direct-browser-access': 'true'
+    },
+    body: JSON.stringify(body)
+  });
+  if (!resp.ok) {
+    const err = await resp.text();
+    throw new Error(`Claude API error (${resp.status}): ${err.substring(0, 300)}`);
+  }
+  const data = await resp.json();
+  const text = data.content?.[0]?.text;
+  if (!text) throw new Error('Claude returned no content.');
+  return { content: text, model, engine: 'Anthropic Claude' };
+}
+
+async function callOpenAICompatible(engineId, apiKey, model, sys, user, maxTokens, temp) {
+  const eng = APP.engines[engineId];
+  const body = {
+    model,
+    max_tokens: maxTokens,
+    temperature: temp,
+    messages: [
+      { role: 'system', content: sys },
+      { role: 'user', content: user }
+    ]
+  };
+  const resp = await fetch(eng.url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey },
+    body: JSON.stringify(body)
+  });
+  if (!resp.ok) {
+    const err = await resp.text();
+    throw new Error(`${eng.name} API error (${resp.status}): ${err.substring(0, 300)}`);
+  }
+  const data = await resp.json();
+  const text = data.choices?.[0]?.message?.content;
+  if (!text) throw new Error(eng.name + ' returned no content.');
+  return { content: text, model, engine: eng.name };
+}
+
+// ===== MARKDOWN RENDERING =====
+function renderMarkdown(md) {
+  let html = md
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    // Headings
+    .replace(/^### (.+)$/gm, '<h3>$1</h3>')
+    .replace(/^## (.+)$/gm, '<h2>$1</h2>')
+    .replace(/^# (.+)$/gm, '<h2>$1</h2>')
+    // Horizontal rules
+    .replace(/^---+$/gm, '<hr>')
+    // Bold + Italic
+    .replace(/\*\*\*(.+?)\*\*\*/g, '<strong><em>$1</em></strong>')
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*(.+?)\*/g, '<em>$1</em>')
+    // Links
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+    // Inline code
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    // Blockquotes
+    .replace(/^&gt; (.+)$/gm, '<blockquote>$1</blockquote>')
+    // Unordered lists
+    .replace(/^- (.+)$/gm, '<li>$1</li>')
+    // Paragraphs
+    .replace(/\n\n/g, '</p><p>')
+    .replace(/\n/g, '<br>');
+
+  // Wrap adjacent <li> in <ul>
+  html = html.replace(/(<li>.*?<\/li>)(?:<br>)?/g, '$1');
+  html = html.replace(/((?:<li>.*?<\/li>)+)/g, '<ul>$1</ul>');
+
+  // Merge adjacent blockquotes
+  html = html.replace(/<\/blockquote><br><blockquote>/g, '<br>');
+
+  return '<p>' + html + '</p>';
+}
+
+// ===== FETCH REFLECTION =====
+async function fetchReflection() {
+  if (APP.isFetching) return;
+
+  const engineId = document.getElementById('selEngine').value;
+  const date = document.getElementById('selDate').value;
+  const deepDive = document.getElementById('chkDeepDive').checked;
+  const prompt = document.getElementById('txtPrompt').value.trim();
+
+  const styles = {
+    consolidated: getSetting('styleConsolidated', false),
+    humorous: getSetting('styleHumorous', false),
+    childFriendly: getSetting('styleChildFriendly', false)
+  };
+
+  APP.isFetching = true;
+  const btn = document.getElementById('btnFetch');
+  btn.disabled = true;
+  btn.textContent = 'Loading...';
+  document.getElementById('actionBar').classList.add('hidden');
+
+  // Build mode string
+  let modeStr = '';
+  if (deepDive) modeStr += ' (Deep Dive)';
+  if (styles.consolidated) modeStr += ' [Consolidated]';
+  if (styles.humorous) modeStr += ' [With Humor]';
+  if (styles.childFriendly) modeStr += ' [For Children]';
+
+  setStatus('Requesting reflection' + modeStr + ' from ' + APP.engines[engineId].name + '...');
+
+  const main = document.getElementById('mainContent');
+  main.innerHTML = `<div class="loading-state">
+    <div class="loading-spinner"></div>
+    <p>Fetching daily Mass reflection${modeStr}...</p>
+    <p class="mode-info">${deepDive ? 'Deep Dive may take 30–60 seconds.' : 'This may take 15–30 seconds.'}</p>
+  </div>`;
+
+  try {
+    const sys = buildSystemPrompt(deepDive, styles);
+    const usr = buildUserPrompt(date, deepDive, prompt, styles);
+    const result = await callEngine(engineId, sys, usr);
+
+    APP.lastMarkdown = result.content;
+    main.innerHTML = '<div class="reflection-content">' + renderMarkdown(result.content) + '</div>';
+    document.getElementById('actionBar').classList.remove('hidden');
+    setStatus('Reflection loaded — ' + result.engine + ' / ' + result.model);
+
+    // Save custom prompt
+    addCustomPrompt(prompt);
+  } catch (err) {
+    main.innerHTML = `<div class="error-state">
+      <h3>Error Retrieving Reflection</h3>
+      <p>${err.message}</p>
+      <p style="margin-top:0.5rem;font-size:0.85rem">Check your API key and internet connection.</p>
+    </div>`;
+    setStatus('Error: ' + err.message.substring(0, 120));
+  } finally {
+    APP.isFetching = false;
+    btn.disabled = false;
+    btn.textContent = 'Get Reflection';
+  }
+}
+
+document.getElementById('btnFetch').addEventListener('click', fetchReflection);
+
+// ===== CUSTOM PROMPTS =====
+function addCustomPrompt(text) {
+  if (!text) return;
+  const defaults = [
+    "Provide a Catholic reflection on today's Mass readings",
+    "Tell me something interesting about today's readings"
+  ];
+  if (defaults.includes(text)) return;
+  let custom = JSON.parse(localStorage.getItem('cdmr-prompts') || '[]');
+  if (!custom.includes(text)) {
+    custom.push(text);
+    localStorage.setItem('cdmr-prompts', JSON.stringify(custom));
+    updatePromptDatalist();
+  }
+}
+
+function updatePromptDatalist() {
+  const dl = document.getElementById('promptList');
+  dl.innerHTML = '';
+  const defaults = [
+    "Provide a Catholic reflection on today's Mass readings",
+    "Tell me something interesting about today's readings"
+  ];
+  let custom = JSON.parse(localStorage.getItem('cdmr-prompts') || '[]');
+  [...defaults, ...custom].forEach(p => {
+    const opt = document.createElement('option');
+    opt.value = p;
+    dl.appendChild(opt);
+  });
+}
+
+// ===== ACTION BUTTONS =====
+document.getElementById('btnCopy').addEventListener('click', async () => {
+  if (!APP.lastMarkdown) return;
+  try {
+    await navigator.clipboard.writeText(APP.lastMarkdown);
+    setStatus('Copied to clipboard.');
+  } catch { setStatus('Copy failed.'); }
+});
+
+document.getElementById('btnSaveHTML').addEventListener('click', () => {
+  if (!APP.lastMarkdown) return;
+  const date = document.getElementById('selDate').value;
+  const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Mass Reflection - ${date}</title>
+<style>body{font-family:Georgia,serif;max-width:750px;margin:2rem auto;padding:0 1rem;line-height:1.7;color:#2c1810}
+h2{color:#7b2d26;border-bottom:2px solid #e0d8cc;padding-bottom:0.3rem}h3{color:#6b2fa0}
+blockquote{border-left:3px solid #b8860b;padding:0.5rem 1rem;background:#faf8f4;font-style:italic}
+a{color:#6b2fa0}</style></head><body>` + renderMarkdown(APP.lastMarkdown) +
+    `<hr><p style="font-size:0.8rem;color:#999;text-align:center">Generated by Catholic Daily Mass Reflection App</p></body></html>`;
+  const blob = new Blob([html], { type: 'text/html' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `MassReflection-${date}.html`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  setStatus('HTML saved.');
+});
+
+document.getElementById('btnPrint').addEventListener('click', () => window.print());
+
+document.getElementById('btnShare').addEventListener('click', async () => {
+  if (!APP.lastMarkdown || !navigator.share) {
+    setStatus('Sharing not supported in this browser.');
+    return;
+  }
+  try {
+    await navigator.share({ title: 'Catholic Daily Mass Reflection', text: APP.lastMarkdown.substring(0, 2000) });
+  } catch {}
+});
+
+document.getElementById('btnUSCCB').addEventListener('click', () => {
+  const d = document.getElementById('selDate').value.replace(/-/g, '');
+  const y = d.substring(0,4), m = d.substring(4,6), day = d.substring(6,8);
+  window.open(`https://bible.usccb.org/bible/readings/${m}${day}${y.substring(2)}.cfm`, '_blank');
+});
+
+// ===== SETTINGS MODAL =====
+const modal = document.getElementById('settingsModal');
+
+function openSettings() {
+  const s = loadSettings();
+  const engineId = document.getElementById('selEngine').value;
+  document.getElementById('sAPIKey').value = s['apiKey_' + engineId] || '';
+  document.getElementById('sModel').value = s['model_' + engineId] || '';
+  document.getElementById('sMaxTokens').value = s.maxTokens || 4096;
+  document.getElementById('sTemperature').value = s.temperature ?? 0.7;
+  document.getElementById('sFontSize').value = s.fontSize || 16;
+  document.getElementById('sAutoLoad').checked = s.autoLoad || false;
+  document.getElementById('sConsolidated').checked = s.styleConsolidated || false;
+  document.getElementById('sHumorous').checked = s.styleHumorous || false;
+  document.getElementById('sChildFriendly').checked = s.styleChildFriendly || false;
+  modal.classList.add('open');
+}
+
+function closeSettings() { modal.classList.remove('open'); }
+
+function saveSettingsFromModal() {
+  const s = loadSettings();
+  const engineId = document.getElementById('selEngine').value;
+  s['apiKey_' + engineId] = document.getElementById('sAPIKey').value.trim();
+  s['model_' + engineId] = document.getElementById('sModel').value.trim();
+  s.maxTokens = parseInt(document.getElementById('sMaxTokens').value) || 4096;
+  s.temperature = parseFloat(document.getElementById('sTemperature').value) || 0.7;
+  s.fontSize = parseInt(document.getElementById('sFontSize').value) || 16;
+  s.autoLoad = document.getElementById('sAutoLoad').checked;
+  s.styleConsolidated = document.getElementById('sConsolidated').checked;
+  s.styleHumorous = document.getElementById('sHumorous').checked;
+  s.styleChildFriendly = document.getElementById('sChildFriendly').checked;
+  saveSettings(s);
+  document.documentElement.style.setProperty('--font-size-base', s.fontSize + 'px');
+  closeSettings();
+  setStatus('Settings saved.');
+}
+
+document.getElementById('btnSettingsOpen').addEventListener('click', openSettings);
+document.getElementById('btnSettingsClose').addEventListener('click', closeSettings);
+document.getElementById('btnSettingsCancelModal').addEventListener('click', closeSettings);
+document.getElementById('btnSettingsSave').addEventListener('click', saveSettingsFromModal);
+modal.addEventListener('click', e => { if (e.target === modal) closeSettings(); });
+
+// Tabs
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+// ===== KEYBOARD =====
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeSettings();
+  if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') fetchReflection();
+});
+
+// ===== INIT =====
+(function init() {
+  applyTheme();
+  updatePromptDatalist();
+  const s = loadSettings();
+  if (s.fontSize) document.documentElement.style.setProperty('--font-size-base', s.fontSize + 'px');
+  if (s.autoLoad) setTimeout(fetchReflection, 300);
+})();
+
+// ===== SERVICE WORKER =====
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>

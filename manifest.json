@@ -1,0 +1,25 @@
+{
+  "name": "Catholic Daily Mass Reflection",
+  "short_name": "Mass Reflection",
+  "description": "AI-powered Catholic Daily Mass reflections grounded in Scripture, the Catechism, and the Church Fathers.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#1a0a2e",
+  "theme_color": "#1a0a2e",
+  "categories": ["lifestyle", "education"],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
